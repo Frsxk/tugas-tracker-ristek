@@ -1,5 +1,6 @@
 export const NAV_LINKS = [
-  { href: '/course-management', label: 'Course Management' },
-  { href: '/task-management', label: 'Task Management' },
-  { href: '/task-tracker', label: 'Task Tracker' },
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/course-management', label: 'Courses', icon: 'school' },
+  { href: '/task-management', label: 'Tasks', icon: 'checklist' },
+  { href: '/task-tracker', label: 'Board', icon: 'view_kanban' },
 ] as const;

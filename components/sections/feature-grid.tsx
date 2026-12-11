@@ -1,87 +1,62 @@
-import Link from "next/link";
+import Link from 'next/link';
+import { Icon } from '@/components/ui/icon';
 
 export interface FeatureInfo {
   title: string;
   description: string;
-  href: string;
-  icon?: string;
+  icon: string;
+  /** Leave out for features that are not built yet. */
+  href?: string;
 }
 
-interface FeatureGridProps {
-  features: FeatureInfo[];
-}
+export function FeatureGrid({ features }: { features: FeatureInfo[] }) {
+  const ready = features.filter((f) => f.href);
+  const planned = features.filter((f) => !f.href);
 
-const badgeColors = [
-  'bg-md-primary-container text-md-on-primary-container',
-  'bg-md-secondary-container text-md-on-secondary-container',
-  'bg-md-tertiary-container text-md-on-tertiary-container',
-];
-
-export function FeatureGrid({ features }: FeatureGridProps) {
   return (
-    <section className="relative mt-16 space-y-8">
-      {/* Decorative cookies behind grid */}
-      <div className="pointer-events-none absolute -left-20 top-1/3">
-        <div className="md-cookie md-cookie-2 animate-pulse-glow bg-md-primary-container/12" />
-      </div>
-      <div className="pointer-events-none absolute -right-16 bottom-20">
-        <div className="md-cookie md-cookie-3 animate-float bg-[#E8B4CB]/10" />
-      </div>
+    <section aria-labelledby="tools-title">
+      <h2 id="tools-title" className="type-headline-lg text-on-surface">
+        Three tools, one semester
+      </h2>
 
-      <div className="relative flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="md-label-medium uppercase tracking-[0.3em] text-[#E8B4CB]">
-            All Features
-          </p>
-          <h2 className="md-headline-small mt-2 text-md-on-surface">
-            Explore all features in action
-          </h2>
-        </div>
-        <Link
-          href="/task-tracker"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-md-primary transition-colors duration-200 hover:text-[#E8B4CB]"
-        >
-          Jump to tracker
-          <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-        </Link>
-      </div>
-
-      <hr className="md-divider-gradient" />
-
-      <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {features.map((feature, i) => (
-          <Link
-            key={feature.title}
-            href={feature.href}
-            className={`animate-fade-in group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-md-outline-variant/15 bg-md-surface-container p-6 shadow-md shadow-black/10 transition-all duration-300 hover:border-md-primary/20 hover:bg-md-surface-container-high hover:shadow-xl hover:shadow-black/20 delay-${i + 1}`}
-          >
-            {/* Subtle corner glow on hover */}
-            <div className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-md-primary/0 transition-all duration-500 group-hover:bg-md-primary/10 group-hover:blur-2xl" />
-
-            <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${badgeColors[i % badgeColors.length]}`}>
-              <span className="material-symbols-outlined text-[24px]">
-                {feature.icon ?? 'widgets'}
+      <ul className="mt-6 grid gap-3 md:grid-cols-3">
+        {ready.map((feature) => (
+          <li key={feature.title}>
+            <Link
+              href={feature.href!}
+              className="state-layer group flex h-full flex-col rounded-shape-xl bg-surface-container p-6 text-on-surface transition-[border-radius] duration-500 ease-[var(--ease-spring)] hover:rounded-shape-xxl"
+            >
+              <span className="grid h-14 w-14 place-items-center rounded-shape-lg bg-primary-container text-on-primary-container">
+                <Icon name={feature.icon} />
               </span>
-            </div>
-
-            <div>
-              <h3 className="md-title-large text-md-on-surface transition-colors group-hover:text-md-primary">
-                {feature.title}
-              </h3>
-              <p className="md-body-medium mt-2 text-md-on-surface-variant">
-                {feature.description}
-              </p>
-            </div>
-
-            <div className="mt-5 flex items-center gap-1 text-sm font-semibold text-md-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-              Learn more
-              <span className="material-symbols-outlined text-[18px] transition-transform group-hover:translate-x-1">
-                arrow_forward
+              <h3 className="type-title-lg mt-6">{feature.title}</h3>
+              <p className="type-body-md mt-2 text-on-surface-variant">{feature.description}</p>
+              <span className="type-label-lg mt-auto inline-flex items-center gap-1 pt-6 text-primary">
+                Open {feature.title.toLowerCase()}
+                <Icon name="arrow_forward" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
               </span>
-            </div>
-          </Link>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
+
+      {planned.length > 0 && (
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <p className="type-label-lg text-on-surface-variant">Coming later</p>
+          <ul className="flex flex-wrap gap-2">
+            {planned.map((feature) => (
+              <li
+                key={feature.title}
+                title={feature.description}
+                className="type-label-lg inline-flex h-8 items-center gap-2 rounded-shape-sm border border-dashed border-outline px-3 text-on-surface-variant"
+              >
+                <Icon name={feature.icon} size={18} />
+                {feature.title}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

@@ -1,49 +1,44 @@
-import { FeatureGrid } from "@/components/sections/feature-grid";
-import { HeroSection } from "@/components/sections/hero";
+import { FeatureGrid, type FeatureInfo } from '@/components/sections/feature-grid';
+import { HeroSection } from '@/components/sections/hero';
+import { ShapeLegend } from '@/components/sections/shape-legend';
 
-const featureList = [
+const features: FeatureInfo[] = [
   {
-    title: "Course Management",
-    description:
-      "Centralize syllabi, contact info, and schedules for every course you take this semester.",
-    href: "/course-management",
-    icon: "school",
+    title: 'Courses',
+    description: 'List every mata kuliah you take this semester with its SKS, so you can see your load at a glance.',
+    href: '/course-management',
+    icon: 'school',
   },
   {
-    title: "Task Management",
-    description:
-      "Capture assignments, labs, and reminders in organized lists with smart grouping.",
-    href: "/task-management",
-    icon: "task_alt",
+    title: 'Tasks',
+    description: 'Add assignments to a course with a due date. They sort themselves by what is due first.',
+    href: '/task-management',
+    icon: 'checklist',
   },
   {
-    title: "Task Tracker",
-    description:
-      "Visualize deadlines and completion history to keep momentum steady week after week.",
-    href: "/task-tracker",
-    icon: "monitoring",
+    title: 'Board',
+    description: 'Move work from not started to done, and watch the semester fill in.',
+    href: '/task-tracker',
+    icon: 'view_kanban',
   },
   {
-    title: "Grade Calculator",
-    description:
-      "Predict final grades by inputting weightages and scores.",
-    href: "#coming-soon",
-    icon: "calculate",
+    title: 'Grade calculator',
+    description: 'Predict a final grade from component weights and scores.',
+    icon: 'calculate',
   },
   {
-    title: "Absence Tracker",
-    description:
-      "Monitor attendance vs. tolerance with a contributions-style grid.",
-    href: "#coming-soon",
-    icon: "event_available",
+    title: 'Absence tracker',
+    description: 'Count absences against each course’s limit.',
+    icon: 'event_available',
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-12">
+    <div className="flex flex-col gap-16 sm:gap-24">
       <HeroSection />
-      <FeatureGrid features={featureList} />
+      <ShapeLegend />
+      <FeatureGrid features={features} />
     </div>
   );
 }

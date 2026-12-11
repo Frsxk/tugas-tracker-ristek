@@ -1,24 +1,17 @@
 import Link from 'next/link';
+import { Shape } from '@/components/ui/shape';
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-md-tertiary-container">
-        <span className="material-symbols-outlined text-[32px] text-md-on-tertiary-container">
-          explore_off
-        </span>
-      </div>
+    <div className="enter flex min-h-[60vh] flex-col items-center justify-center gap-8 text-center">
+      <Shape shape="burst" size={180} fill="fill-error-container" spin>
+        <span className="font-code text-3xl font-semibold text-on-error-container">H+404</span>
+      </Shape>
       <div>
-        <h1 className="md-headline-large text-md-on-surface">404</h1>
-        <p className="md-body-large mt-2 text-md-on-surface-variant">
-          The page you&apos;re looking for doesn&apos;t exist.
-        </p>
+        <h1 className="type-headline-lg text-on-surface">This page is long past due</h1>
+        <p className="type-body-lg mt-2 text-on-surface-variant">The address may be mistyped, or the page was moved.</p>
       </div>
-      <Link
-        href="/"
-        className="inline-flex items-center gap-2 rounded-full bg-md-primary px-6 py-2.5 text-sm font-semibold text-md-on-primary shadow-md shadow-md-primary/20 transition hover:brightness-110"
-      >
-        <span className="material-symbols-outlined text-[18px]">home</span>
+      <Link href="/" className="btn btn-filled btn-lg">
         Back to home
       </Link>
     </div>

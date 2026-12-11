@@ -1,28 +1,22 @@
 'use client';
 
-export default function ErrorPage({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+import { Shape } from '@/components/ui/shape';
+
+export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-md-error-container">
-        <span className="material-symbols-outlined text-[32px] text-md-error">error</span>
-      </div>
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-8 text-center">
+      <Shape shape="sunny" size={120} fill="fill-error-container">
+        <span aria-hidden="true" className="icon text-on-error-container" style={{ fontSize: 44 }}>
+          priority_high
+        </span>
+      </Shape>
       <div>
-        <h2 className="md-headline-small text-md-on-surface">Something went wrong</h2>
-        <p className="md-body-medium mt-2 max-w-md text-md-on-surface-variant">
-          {error.message || 'An unexpected error occurred. Please try again.'}
+        <h1 className="type-headline-lg text-on-surface">This page didn’t load</h1>
+        <p className="type-body-lg mt-2 max-w-md text-on-surface-variant">
+          {error.message || 'Something went wrong while loading it.'} Try again, and if it keeps happening, refresh the page.
         </p>
       </div>
-      <button
-        onClick={reset}
-        className="inline-flex items-center gap-2 rounded-full bg-md-primary px-6 py-2.5 text-sm font-semibold text-md-on-primary shadow-md shadow-md-primary/20 transition hover:brightness-110"
-      >
-        <span className="material-symbols-outlined text-[18px]">refresh</span>
+      <button type="button" onClick={reset} className="btn btn-filled btn-lg">
         Try again
       </button>
     </div>

@@ -16,10 +16,10 @@ export function FeatureGrid({ features }: { features: FeatureInfo[] }) {
   return (
     <section aria-labelledby="tools-title">
       <h2 id="tools-title" className="type-headline-lg text-on-surface">
-        Three tools, one semester
+        Everything for the semester
       </h2>
 
-      <ul className="mt-6 grid gap-3 md:grid-cols-3">
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ready.map((feature) => (
           <li key={feature.title}>
             <Link

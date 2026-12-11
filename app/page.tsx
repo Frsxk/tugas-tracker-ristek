@@ -23,12 +23,14 @@ const features: FeatureInfo[] = [
   },
   {
     title: 'Grade calculator',
-    description: 'Predict a final grade from component weights and scores.',
+    description: 'Enter each component’s weight and score to see your standing, and what you need on the rest.',
+    href: '/grade-calculator',
     icon: 'calculate',
   },
   {
     title: 'Absence tracker',
-    description: 'Count absences against each course’s limit.',
+    description: 'Mark each meeting and see how many absences each course still allows.',
+    href: '/absence-tracker',
     icon: 'event_available',
   },
 ];

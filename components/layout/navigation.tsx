@@ -151,7 +151,7 @@ export function NavigationRail() {
       <Link href="/" aria-label="Tugas Tracker home" className="rounded-shape-md">
         <Logo size={44} />
       </Link>
-      <ul className="mt-10 flex flex-col gap-4">
+      <ul className="mt-8 flex flex-col gap-3">
         {NAV_LINKS.map((link) => {
           const active = isActive(pathname, link.href);
           return (
@@ -223,8 +223,8 @@ export function NavigationBar() {
       aria-label="Main"
       className="fixed inset-x-0 bottom-0 z-30 bg-surface-container pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="grid h-20 grid-cols-4">
-        {NAV_LINKS.map((link) => {
+      <ul className="grid h-20 grid-cols-5">
+        {NAV_LINKS.filter((link) => link.compact).map((link) => {
           const active = isActive(pathname, link.href);
           return (
             <li key={link.href} className="flex">
@@ -234,7 +234,7 @@ export function NavigationBar() {
                 className="flex flex-1 flex-col items-center justify-center gap-1"
               >
                 <span
-                  className={`state-layer grid h-8 w-16 place-items-center rounded-full transition-colors duration-200 ${
+                  className={`state-layer grid h-8 w-14 place-items-center rounded-full transition-colors duration-200 ${
                     active ? 'bg-secondary-container text-on-secondary-container' : 'text-on-surface-variant'
                   }`}
                 >

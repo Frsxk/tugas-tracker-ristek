@@ -1,4 +1,4 @@
-import type { Tugas, MataKuliah, AuthResponse } from '@/types';
+import type { Tugas, MataKuliah, AuthResponse, KomponenNilai, Kehadiran, StatusKehadiran } from '@/types';
 import { toast } from 'sonner';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
@@ -65,6 +65,23 @@ export const api = {
   createMataKuliah: (data: Partial<MataKuliah>) => fetchAPI('/matakuliah', { method: 'POST', body: JSON.stringify(data) }),
   updateMataKuliah: (id: string, data: Partial<MataKuliah>) => fetchAPI(`/matakuliah/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteMataKuliah: (id: string) => fetchAPI(`/matakuliah/${id}`, { method: 'DELETE' }),
+
+  // KomponenNilai (grade components)
+  getKomponenNilai: (mataKuliahId?: string): Promise<KomponenNilai[]> =>
+    fetchAPI(`/komponen-nilai${mataKuliahId ? `?mataKuliahId=${encodeURIComponent(mataKuliahId)}` : ''}`),
+  createKomponenNilai: (data: Pick<KomponenNilai, 'nama' | 'bobot' | 'nilai' | 'mataKuliahId'>): Promise<KomponenNilai> =>
+    fetchAPI('/komponen-nilai', { method: 'POST', body: JSON.stringify(data) }),
+  updateKomponenNilai: (id: string, data: Partial<Pick<KomponenNilai, 'nama' | 'bobot' | 'nilai'>>): Promise<KomponenNilai> =>
+    fetchAPI(`/komponen-nilai/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteKomponenNilai: (id: string) => fetchAPI(`/komponen-nilai/${id}`, { method: 'DELETE' }),
+
+  // Kehadiran (attendance)
+  getKehadiran: (mataKuliahId?: string): Promise<Kehadiran[]> =>
+    fetchAPI(`/kehadiran${mataKuliahId ? `?mataKuliahId=${encodeURIComponent(mataKuliahId)}` : ''}`),
+  /** Creates or replaces the record for one meeting. */
+  setKehadiran: (data: { mataKuliahId: string; pertemuanKe: number; status: StatusKehadiran }): Promise<Kehadiran> =>
+    fetchAPI('/kehadiran', { method: 'PUT', body: JSON.stringify(data) }),
+  deleteKehadiran: (id: string) => fetchAPI(`/kehadiran/${id}`, { method: 'DELETE' }),
 
   // Auth
   login: async (credentials: { email?: string; username?: string; password: string }): Promise<AuthResponse> => {

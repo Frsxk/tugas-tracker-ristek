@@ -63,6 +63,17 @@ export function byDeadline(a: Tugas, b: Tugas) {
 export const STATUS_ORDER = ['PENDING', 'IN_PROGRESS', 'COMPLETED'] as const;
 export type Status = (typeof STATUS_ORDER)[number];
 
+/**
+ * Older rows can carry the database's former default ("Not Started") or a display label.
+ * Anything unrecognised counts as not started, so every task lands in a lane.
+ */
+export function normalizeStatus(status: unknown): Status {
+  const key = typeof status === 'string' ? status.trim().toUpperCase().replace(/\s+/g, '_') : '';
+  if (key === 'IN_PROGRESS') return 'IN_PROGRESS';
+  if (key === 'COMPLETED' || key === 'DONE') return 'COMPLETED';
+  return 'PENDING';
+}
+
 export const STATUS_META: Record<Status, { label: string; icon: string }> = {
   PENDING: { label: 'Not started', icon: 'radio_button_unchecked' },
   IN_PROGRESS: { label: 'In progress', icon: 'progress_activity' },

@@ -1,5 +1,6 @@
 import type { Tugas, MataKuliah, AuthResponse, KomponenNilai, Kehadiran, StatusKehadiran } from '@/types';
 import { toast } from 'sonner';
+import { normalizeStatus } from '@/lib/deadline';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
@@ -56,10 +57,12 @@ async function fetchAPI(endpoint: string, options?: RequestInit) {
   return res.status === 204 ? null : res.json();
 }
 
+const withKnownStatus = (task: Tugas): Tugas => ({ ...task, status: normalizeStatus(task.status) });
+
 export const api = {
   // Tugas
-  getTugas: (): Promise<Tugas[]> => fetchAPI('/tugas'),
-  getTugasById: (id: string): Promise<Tugas> => fetchAPI(`/tugas/${id}`),
+  getTugas: async (): Promise<Tugas[]> => ((await fetchAPI('/tugas')) as Tugas[]).map(withKnownStatus),
+  getTugasById: async (id: string): Promise<Tugas> => withKnownStatus(await fetchAPI(`/tugas/${id}`)),
   createTugas: (data: Partial<Tugas>) => fetchAPI('/tugas', { method: 'POST', body: JSON.stringify(data) }),
   updateTugas: (id: string, data: Partial<Tugas>) => fetchAPI(`/tugas/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteTugas: (id: string) => fetchAPI(`/tugas/${id}`, { method: 'DELETE' }),

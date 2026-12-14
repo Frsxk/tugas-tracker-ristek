@@ -21,7 +21,9 @@ const isTokenExpired = () => {
   return expiry ? Date.now() > Number(expiry) : true;
 };
 
-
+// A full page load on purpose: it drops every component's cached data along with the session.
+// replace() also keeps the expired page out of the back history.
+const redirectToLogin = () => window.location.replace('/login');
 
 async function fetchAPI(endpoint: string, options?: RequestInit) {
   const token = getToken();
@@ -30,7 +32,7 @@ async function fetchAPI(endpoint: string, options?: RequestInit) {
     removeToken();
     localStorage.removeItem('user');
     toast.error('Session expired. Please login again.');
-    window.location.href = '/login';
+    redirectToLogin();
     throw new Error('Token expired');
   }
 
@@ -39,11 +41,14 @@ async function fetchAPI(endpoint: string, options?: RequestInit) {
 
   const res = await fetch(`${API_URL}${endpoint}`, { ...options, headers });
   if (!res.ok) {
-    if (res.status === 401) {
+    // A 401 from login or register means wrong credentials, and a request sent without a
+    // token was never a session. Only a rejected token means the session has expired.
+    const sessionRejected = res.status === 401 && token !== null && !endpoint.startsWith('/auth/');
+    if (sessionRejected) {
       removeToken();
       localStorage.removeItem('user');
       toast.error('Session expired. Please login again.');
-      window.location.href = '/login';
+      redirectToLogin();
     }
     const error = await res.json().catch(() => ({ error: 'Request failed' }));
     throw new Error(error.error || `API error: ${res.status}`);

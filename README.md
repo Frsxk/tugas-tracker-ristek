@@ -33,4 +33,4 @@ Restart `npm run dev`, then open the [local registration page](http://localhost:
 
 The frontend uses Next.js App Router, React, and TypeScript. Page routes live in [app](app), and their main components live in [components/sections](components/sections). The Material Design 3 colors and typography are in [globals.css](app/globals.css). For changes to the calculations, start with the [grade formulas](lib/grades.ts) or [attendance rules](lib/attendance.ts).
 
-Run `npm run lint` to check the source. For a production build, set `NEXT_PUBLIC_API_URL` before running `npm run build` so the browser bundle uses the intended API. Run `npm start` to serve that build.
+Run `npm run lint` to check the source. `npm test` checks the grade, attendance, and deadline calculations in `lib/`; it needs Node.js 22.18 or later, which runs the TypeScript files directly. For a production build, set `NEXT_PUBLIC_API_URL` before running `npm run build` so the browser bundle uses the intended API. Run `npm start` to serve that build.

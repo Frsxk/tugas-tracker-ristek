@@ -2,7 +2,7 @@ import type { Tugas } from '@/types';
 
 /**
  * Urgency tiers, from calm to critical. Each tier has its own shape
- * (see components/ui/deadline-shape.tsx) and container color.
+ * (see components/ui/deadline-badge.tsx) and container color.
  */
 export type Urgency = 'later' | 'week' | 'soon' | 'today' | 'late' | 'done';
 

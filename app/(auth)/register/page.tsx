@@ -11,10 +11,19 @@ import { TextField } from '@/components/ui/text-field';
 import { api } from '@/lib/api';
 
 const registerSchema = z.object({
-  name: z.string().trim().min(2, 'Enter your name (at least 2 characters).'),
-  username: z.string().trim().min(3, 'Usernames are at least 3 characters.'),
+  name: z.string().trim().min(2, 'Enter your name (at least 2 characters).').max(100, 'Keep your name under 100 characters.'),
+  username: z
+    .string()
+    .trim()
+    .min(3, 'Usernames are at least 3 characters.')
+    .max(30, 'Usernames are at most 30 characters.')
+    .regex(/^[A-Za-z0-9._-]+$/, 'Use only letters, numbers, dots, dashes and underscores.'),
   email: z.email('Enter a valid email address.'),
-  password: z.string().min(6, 'Use at least 6 characters for your password.'),
+  password: z
+    .string()
+    .min(6, 'Use at least 6 characters for your password.')
+    // bcrypt on the server reads only the first 72 bytes.
+    .refine((value) => new TextEncoder().encode(value).length <= 72, 'Keep your password under 72 characters.'),
 });
 
 const fields = [

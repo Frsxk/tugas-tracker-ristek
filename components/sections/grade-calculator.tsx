@@ -40,8 +40,9 @@ function percentField(message: string) {
 }
 
 const componentSchema = z.object({
-  nama: z.string().trim().min(1, 'Enter a component name.'),
-  bobot: percentField('Enter a weight from 0 to 100.'),
+  nama: z.string().trim().min(1, 'Enter a component name.').max(60, 'Keep the name to 60 characters.'),
+  // A component with no weight can't affect the grade, and the API rejects it.
+  bobot: percentField('Enter a weight above 0, up to 100.').refine((weight) => weight > 0, 'Enter a weight above 0, up to 100.'),
   nilai: z.string().trim().pipe(
     z.union(
       [z.literal('').transform(() => null), percentField('Enter a score from 0 to 100.')],

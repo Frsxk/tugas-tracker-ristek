@@ -12,6 +12,15 @@ function startOfDay(d: Date) {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 }
 
+/**
+ * Turns a date picker value (YYYY-MM-DD) into the end of that day in the student's own
+ * time zone. Sending the bare date would store midnight UTC, which shows as the day before
+ * anywhere west of UTC.
+ */
+export function endOfLocalDay(date: string): string {
+  return new Date(`${date}T23:59:59`).toISOString();
+}
+
 /** Whole calendar days from today until the deadline. Negative when late. */
 export function daysUntil(deadline: string, now = new Date()): number {
   return Math.round((startOfDay(new Date(deadline)) - startOfDay(now)) / DAY);

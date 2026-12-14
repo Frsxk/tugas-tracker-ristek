@@ -12,7 +12,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { SampleNotice } from '@/components/ui/sample-notice';
 import { SelectField, TextArea, TextField } from '@/components/ui/text-field';
 import { api } from '@/lib/api';
-import { byDeadline, daysUntil, describeDeadline, formatDate, STATUS_META, urgencyOf } from '@/lib/deadline';
+import { byDeadline, daysUntil, describeDeadline, endOfLocalDay, formatDate, STATUS_META, urgencyOf } from '@/lib/deadline';
 import { sampleCourses, sampleTasks } from '@/lib/sample-data';
 import { useAuth } from '@/lib/use-auth';
 import type { MataKuliah, Tugas } from '@/types';
@@ -93,7 +93,11 @@ export function TaskManagement() {
     }
     setSubmitting(true);
     try {
-      const created: Tugas = await api.createTugas({ ...validation.data, status: 'PENDING' });
+      const created: Tugas = await api.createTugas({
+        ...validation.data,
+        deadline: endOfLocalDay(validation.data.deadline),
+        status: 'PENDING',
+      });
       setTasks((prev) => [...(prev ?? []), created]);
       setFormData(emptyForm);
       setDialogOpen(false);
